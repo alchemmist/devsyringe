@@ -31,14 +31,14 @@ jobs:
 
           '
       - uses: astral-sh/setup-uv@v10.1.0
-      - run: uvx --from quality-graph-cli==0.2.8 --with quality-graph-github==0.2.8 qg validate
+      - run: uvx --from quality-graph-cli==0.2.9 --with quality-graph-github==0.2.9 qg validate
         name: Run Workflow graph validation
         id: quality-command
         continue-on-error: true
       - name: Collect Workflow graph validation result
         id: quality-result
         if: always()
-        uses: alchemmist/quality-graph@f761872f667fac80fdb189fdb2138b21fcf3aaa6
+        uses: alchemmist/quality-graph@6d7bfa5c266b4d44b21d5507e31a9ed166d6c491
         with:
           operation: collect
           node-id: workflow-graph
@@ -46,7 +46,7 @@ jobs:
           adapter: exit-code
           report-path: ''
           command-outcome: ${{ steps.quality-command.outcome }}
-          graph-digest: 45a49e8e72b802730e22ba66824caa598c6d366e55e105238ebb4ffeefcea9a4
+          graph-digest: eb74712eff8f60f6a51db96312abcad1c3398298828ed980d672a1c52deb8120
           approval-findings: 'true'
           approval-files: 'false'
           approval-node: 'false'
@@ -89,7 +89,7 @@ jobs:
       - name: Collect Build binary result
         id: quality-result
         if: always()
-        uses: alchemmist/quality-graph@f761872f667fac80fdb189fdb2138b21fcf3aaa6
+        uses: alchemmist/quality-graph@6d7bfa5c266b4d44b21d5507e31a9ed166d6c491
         with:
           operation: collect
           node-id: build
@@ -97,7 +97,7 @@ jobs:
           adapter: exit-code
           report-path: ''
           command-outcome: ${{ steps.quality-command.outcome }}
-          graph-digest: 45a49e8e72b802730e22ba66824caa598c6d366e55e105238ebb4ffeefcea9a4
+          graph-digest: eb74712eff8f60f6a51db96312abcad1c3398298828ed980d672a1c52deb8120
           approval-findings: 'true'
           approval-files: 'false'
           approval-node: 'false'
@@ -142,7 +142,7 @@ jobs:
       - name: Collect Run tests result
         id: quality-result
         if: always()
-        uses: alchemmist/quality-graph@f761872f667fac80fdb189fdb2138b21fcf3aaa6
+        uses: alchemmist/quality-graph@6d7bfa5c266b4d44b21d5507e31a9ed166d6c491
         with:
           operation: collect
           node-id: test
@@ -150,7 +150,7 @@ jobs:
           adapter: exit-code
           report-path: ''
           command-outcome: ${{ steps.quality-command.outcome }}
-          graph-digest: 45a49e8e72b802730e22ba66824caa598c6d366e55e105238ebb4ffeefcea9a4
+          graph-digest: eb74712eff8f60f6a51db96312abcad1c3398298828ed980d672a1c52deb8120
           approval-findings: 'true'
           approval-files: 'false'
           approval-node: 'false'
